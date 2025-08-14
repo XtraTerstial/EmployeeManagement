@@ -1,82 +1,40 @@
 package com.employeeManagement.AboutLayersInSpringBoot.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.*;
+import jakarta.validation.constraints.*;
+import java.time.*;
 
 // talks to presentation layer(controller) and service layer
-//@Getter
-//@Setter
-//@NoArgsConstructor
-//@AllArgsConstructor
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class EmployeeDTO {
     private Long id;
+
+    @NotBlank(message = "Required field can't be null")
+    @Size(min = 3, max = 10, message = "Range is 3 and 10 Characters")
     private String name;
+
+    @Email(message = "Should be a Valid email")
     private String email;
+
+    @Max(value = 80, message = "Age cannot be greater than 80")
+    @Min(value = 18, message = "Age should be greater than 18")
     private Integer age;
+
+    @NotBlank(message = "Role of emp can't be blank")
+    @Pattern(regexp = "^(ADMIN|USER)$")
+    private String role; //this can be either ADMIN or USER
+
+    @Positive(message = "salary can't be negative")
+    private int salary;
+
+    @PastOrPresent(message = "date can't be in future")
     private LocalDate dateOfJoining;
+
+    @JsonProperty("isActive")
     private Boolean isActive;
 
-    public EmployeeDTO(){
-
-    }
-    public EmployeeDTO(Long id, String name, String email, Integer age, LocalDate dateOfJoining, Boolean isActive) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.age = age;
-        this.dateOfJoining = dateOfJoining;
-        this.isActive = isActive;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public Integer getAge() {
-        return age;
-    }
-
-    public void setAge(Integer age) {
-        this.age = age;
-    }
-
-    public LocalDate getDateOfJoining() {
-        return dateOfJoining;
-    }
-
-    public void setDateOfJoining(LocalDate dateOfJoining) {
-        this.dateOfJoining = dateOfJoining;
-    }
-
-    public Boolean getActive() {
-        return isActive;
-    }
-
-    public void setActive(Boolean active) {
-        isActive = active;
-    }
 }
