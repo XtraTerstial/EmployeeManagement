@@ -2,6 +2,7 @@ package com.employeeManagement.AboutLayersInSpringBoot.service;
 
 import com.employeeManagement.AboutLayersInSpringBoot.dto.EmployeeDTO;
 import com.employeeManagement.AboutLayersInSpringBoot.entity.EmployeeEntity;
+import com.employeeManagement.AboutLayersInSpringBoot.exception.ResourceNotFoundException;
 import com.employeeManagement.AboutLayersInSpringBoot.repo.EmployeeRepo;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.util.ReflectionUtils;
@@ -60,20 +61,18 @@ public class EmployeeService {
         return modelMapper.map(savedEmployeeEntity, EmployeeDTO.class);
     }
     //helper method for Delete and PATCH
-    public boolean isExistsByEmployeeId(Long employeeId){
+    public void isExistsByEmployeeId(Long employeeId){
         boolean exists = employeeRepo.existsById(employeeId);
-        return employeeRepo.existsById(employeeId);
+        if(!exists) throw new ResourceNotFoundException("Employee Not Found with id:"+employeeId);
     }
     public boolean deleteByEmployeeId(Long employeeId) {
-        boolean exists = isExistsByEmployeeId(employeeId);
-        if(!exists) return false;
+        isExistsByEmployeeId(employeeId);
         employeeRepo.deleteById(employeeId);
         return true;
     }
 
     public EmployeeDTO updatePartialEmployeeById(Long employeeId, Map<String, Object> updates) {
-        boolean exists = isExistsByEmployeeId(employeeId);
-        if(!exists) return null;
+        isExistsByEmployeeId(employeeId);
         // 1. SAFE & EFFICIENT FETCH: Find the employee in one step.
         // Throws an exception if not found, which is the correct behavior.
         EmployeeEntity employeeEntity = employeeRepo.findById(employeeId).get();
