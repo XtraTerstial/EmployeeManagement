@@ -1,5 +1,6 @@
 package com.employeeManagement.AboutLayersInSpringBoot.dto;
 
+import com.employeeManagement.AboutLayersInSpringBoot.annotations.EmployeeRoleValidation;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
 import jakarta.validation.constraints.*;
@@ -25,7 +26,8 @@ public class EmployeeDTO {
     private Integer age;
 
     @NotBlank(message = "Role of emp can't be blank")
-    @Pattern(regexp = "^(ADMIN|USER)$")
+//    @Pattern(regexp = "^(ADMIN|USER)$")
+    @EmployeeRoleValidation //custom annotation
     private String role; //this can be either ADMIN or USER
 
     @Positive(message = "salary can't be negative")

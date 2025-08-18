@@ -2,6 +2,7 @@ package com.employeeManagement.AboutLayersInSpringBoot.controller;
 
 import com.employeeManagement.AboutLayersInSpringBoot.dto.EmployeeDTO;
 import com.employeeManagement.AboutLayersInSpringBoot.entity.EmployeeEntity;
+import com.employeeManagement.AboutLayersInSpringBoot.exception.ResourceNotFoundException;
 import com.employeeManagement.AboutLayersInSpringBoot.repo.EmployeeRepo;
 import com.employeeManagement.AboutLayersInSpringBoot.service.EmployeeService;
 import jakarta.validation.Valid;
@@ -31,7 +32,7 @@ public class EmployeeController {
         Optional<EmployeeDTO> employeeDTO = employeeService.getEmployeeId(id) ;
         return employeeDTO
                 .map(employeeDTO1 -> ResponseEntity.ok(employeeDTO1))//200 Ok
-                .orElse(ResponseEntity.notFound().build());//404 //Not found
+                .orElseThrow(() -> new ResourceNotFoundException("Employee Not Found with id"+ id));//404 //Not found
 
     }
 
@@ -46,7 +47,7 @@ public class EmployeeController {
         return new ResponseEntity<>(savedEmployee, HttpStatus.CREATED);
     }
     @PutMapping("/{employeeId}")
-    public ResponseEntity<EmployeeDTO> updateEmployeeById(@RequestBody EmployeeDTO employeeDTO,@PathVariable Long employeeId){
+    public ResponseEntity<EmployeeDTO> updateEmployeeById(@RequestBody @Valid EmployeeDTO employeeDTO,@PathVariable Long employeeId){
         return ResponseEntity.ok(employeeService.updateEmployeeById(employeeId, employeeDTO));
     }
     @DeleteMapping("/{employeeId}")
